@@ -1,0 +1,639 @@
+/* ================================= */
+/* ORIGINAL VITE CSS                 */
+/* ================================= */
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--accent-border);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.hero {
+  position: relative;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+  }
+
+  .base {
+    width: 170px;
+    position: relative;
+    z-index: 0;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+  }
+
+  .framework {
+    z-index: 1;
+    top: 34px;
+    height: 28px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg)
+      rotateY(39deg) scale(1.4);
+  }
+
+  .vite {
+    z-index: 0;
+    top: 107px;
+    height: 26px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg)
+      rotateY(39deg) scale(0.8);
+  }
+}
+
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+}
+
+#next-steps {
+  display: flex;
+  border-top: 1px solid var(--border);
+  text-align: left;
+
+  & > div {
+    flex: 1 1 0;
+    padding: 32px;
+
+    @media (max-width: 1024px) {
+      padding: 24px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 16px;
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+#docs {
+  border-right: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 16px;
+    border-radius: 6px;
+    background: var(--social-bg);
+    display: flex;
+    padding: 6px 12px;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .button-icon {
+      height: 18px;
+      width: 18px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 8px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+#spacer {
+  height: 88px;
+  border-top: 1px solid var(--border);
+
+  @media (max-width: 1024px) {
+    height: 48px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+  }
+
+  &::before {
+    left: 0;
+    border-left-color: var(--border);
+  }
+
+  &::after {
+    right: 0;
+    border-right-color: var(--border);
+  }
+}
+
+
+/* ================================= */
+/* GENERAL PAGE DESIGN               */
+/* ================================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f7fb;
+  color: #263238;
+}
+
+
+/* ================================= */
+/* MAIN HEADER                       */
+/* ================================= */
+
+header.bg-info {
+  background-color: #2563eb !important;
+  padding: 25px 35px;
+  min-height: 100vh;
+}
+
+header h1 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: white;
+}
+
+
+/* ================================= */
+/* NAVIGATION                        */
+/* ================================= */
+
+header nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 30px;
+  background-color: #1d4ed8;
+  border-radius: 10px;
+}
+
+header nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+header nav a:hover {
+  background-color: white;
+  color: #2563eb !important;
+}
+
+header nav button {
+  font-weight: 600;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+}
+
+
+/* ================================= */
+/* GENERAL CONTAINERS                */
+/* ================================= */
+
+.container,
+.form-container,
+.dashboard-container {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 25px;
+  background-color: white;
+  color: #263238;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.container h2,
+.form-container h2,
+.dashboard-container h2 {
+  text-align: center;
+  color: #1d4ed8;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+
+/* ================================= */
+/* INPUT FIELDS                      */
+/* ================================= */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-sizing: border-box;
+  background-color: white;
+  color: #263238;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+}
+
+
+/* ================================= */
+/* BUTTONS                           */
+/* ================================= */
+
+button {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+form button:hover {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ================================= */
+/* TABLES                            */
+/* ================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  color: #263238;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+th {
+  background-color: #2563eb;
+  color: white;
+}
+
+
+/* ================================= */
+/* SMART STUDY PLANNER COMPONENTS    */
+/* ================================= */
+
+.planner-card {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 30px;
+  background: #ffffff;
+  color: #263238;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.planner-card h2,
+.planner-card h3 {
+  color: #1d4ed8;
+  margin-bottom: 20px;
+}
+
+.planner-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.planner-card input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  margin-bottom: 18px;
+}
+
+.planner-card button,
+.planner-add-btn,
+.planner-edit-btn {
+  display: inline-block;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.planner-card button:hover,
+.planner-add-btn:hover,
+.planner-edit-btn:hover {
+  background: #1e40af;
+  color: white;
+}
+
+
+/* ================================= */
+/* MESSAGES                          */
+/* ================================= */
+
+.planner-message {
+  color: #1d4ed8;
+  font-weight: 600;
+  margin: 12px 0;
+  padding: 10px;
+  background: #eff6ff;
+  border-radius: 6px;
+}
+
+
+/* ================================= */
+/* LOGIN AND REGISTER                */
+/* ================================= */
+
+.auth-card {
+  max-width: 450px;
+}
+
+.auth-card h2,
+.auth-description,
+.auth-footer {
+  text-align: center;
+}
+
+.auth-description {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.auth-footer {
+  margin-top: 20px;
+}
+
+.auth-footer a {
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ================================= */
+/* DASHBOARD                         */
+/* ================================= */
+
+.planner-dashboard {
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px 20px 30px;
+  color: #263238;
+}
+
+.planner-dashboard > h2 {
+  text-align: center;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.planner-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px 12px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+}
+
+.stat-card h3 {
+  color: #2563eb;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #64748b;
+}
+
+
+/* ================================= */
+/* STUDY SESSION                     */
+/* ================================= */
+
+.session-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.session-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 15px 0;
+}
+
+.session-item h4 {
+  color: #1d4ed8;
+}
+
+.session-item p {
+  margin: 7px 0;
+}
+
+.session-item button {
+  margin: 5px;
+}
+
+.planner-delete-btn {
+  background: #dc2626 !important;
+}
+
+.planner-delete-btn:hover {
+  background: #991b1b !important;
+}
+
+
+/* ================================= */
+/* RESPONSIVE DESIGN                 */
+/* ================================= */
+
+@media (max-width: 768px) {
+  header.bg-info {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  header nav {
+    flex-direction: column;
+  }
+
+  header nav a,
+  header nav button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .container,
+  .form-container,
+  .dashboard-container {
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  .planner-card {
+    padding: 18px;
+    margin: 15px auto;
+  }
+
+  .planner-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .session-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 7px;
+  }
+}
+
+@media (max-width: 600px) {
+  .planner-dashboard {
+    padding: 5px;
+  }
+
+  .stat-card h3 {
+    font-size: 23px;
+  }
+
+  .session-item {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .planner-stats {
+    grid-template-columns: 1fr;
+  }
+}
