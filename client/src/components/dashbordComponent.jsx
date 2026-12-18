@@ -1,8 +1,11 @@
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useContext } from "react";
 import { Link } from "react-router-dom";
+import { UserContext } from "../UserContext";
 
 export const DashbordComponent = () => {
+  const { token } = useContext(UserContext);
+
   const [sessions, setSessions] = useState([]);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
@@ -13,7 +16,7 @@ export const DashbordComponent = () => {
   const API_URL = "http://localhost:3000/api/sessions";
 
   const getHeaders = () => ({
-    Authorization: `Bearer ${localStorage.getItem("token")}`
+    Authorization: `Bearer ${token}`
   });
 
   // FETCH ALL SESSIONS

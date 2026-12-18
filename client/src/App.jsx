@@ -1,70 +1,107 @@
 
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import '../node_modules/bootstrap/dist/css/bootstrap.min.css'
-import {BrowserRouter, Link, Route, Routes, Navigate} from 'react-router-dom'
+
+import {
+  BrowserRouter,
+  Link,
+  Route,
+  Routes,
+  Navigate
+} from 'react-router-dom'
+
+import { UserContext } from './UserContext'
+
 import { AddSessionComponent } from './components/addsessionComponent'
 import { LoginComponent } from './components/loginComponent'
 import { DashbordComponent } from './components/dashbordComponent'
 import { RegisterComponent } from './components/registerComponent'
 
+
 function App() {
-  const [count, setCount] = useState(0)
 
-  // ADDITION: Login status
-  const [loggedIn, setLoggedIn] = useState(
-    Boolean(localStorage.getItem("token"))
-  )
+  // LOGIN STATUS
+  const [token, setToken] = useState("");
+  const [user, setUser] = useState("");
 
-  // ADDITION: Logout function
+  const loggedIn = Boolean(token);
+
+  // LOGOUT FUNCTION
   const handleLogout = () => {
-    localStorage.removeItem("token")
-    localStorage.removeItem("user")
-    setLoggedIn(false)
-  }
+    setToken("");
+    setUser("");
+  };
 
   return (
     <>
-       <BrowserRouter>
-           <header className='bg-info text-white'>
-            <h1>Welcome to the Smart Study Planner</h1>
-            <nav>
-              <Link className="m-2 text-white" to="/dashbord">Dashbord</Link>
-              <Link className="m-2 text-white" to="/addsession">Add Session</Link>
+      <BrowserRouter>
 
-              {/* ADDITION: Register and Login */}
+        <UserContext.Provider
+          value={{ token, setToken, user, setUser }}
+        >
+
+          <header className='bg-info text-white'>
+
+            <h1>Welcome to the Smart Study Planner</h1>
+
+            <nav>
+
+              <Link className="m-2 text-white" to="/dashbord">
+                Dashbord
+              </Link>
+
+              <Link className="m-2 text-white" to="/addsession">
+                Add Session
+              </Link>
+
+              {/* REGISTER AND LOGIN */}
+
               {!loggedIn && (
                 <>
-                  <Link className="m-2 text-white" to="/LoginComponent">Login</Link>
-                  <Link className="m-2 text-white" to="/register">Register</Link>
+                  <Link className="m-2 text-white" to="/LoginComponent">
+                    Login
+                  </Link>
+
+                  <Link className="m-2 text-white" to="/register">
+                    Register
+                  </Link>
                 </>
               )}
 
-              {/* ADDITION: Logout */}
+              {/* LOGOUT */}
+
               {loggedIn && (
-                <button className="btn btn-light m-2" onClick={handleLogout}>
+                <button
+                  className="btn btn-light m-2"
+                  onClick={handleLogout}
+                >
                   Logout
                 </button>
               )}
+
             </nav>
+
 
             <Routes>
 
-              <Route path="/register" element={<RegisterComponent />} />
+              <Route
+                path="/register"
+                element={<RegisterComponent />}
+              />
 
               <Route
                 path="/LoginComponent"
                 element={
-                  <LoginComponent
-                    onLogin={() => setLoggedIn(true)}
-                  />
+                  loggedIn
+                    ? <Navigate to="/dashbord" />
+                    : <LoginComponent />
                 }
               />
 
-              {/* Dashboard - Protected */}
+
+              {/* DASHBOARD - PROTECTED */}
+
               <Route
                 path="/dashbord"
                 element={
@@ -74,7 +111,9 @@ function App() {
                 }
               />
 
-              {/* Add Session - Protected */}
+
+              {/* ADD SESSION - PROTECTED */}
+
               <Route
                 path="/addsession"
                 element={
@@ -84,7 +123,9 @@ function App() {
                 }
               />
 
-              {/* Edit Session */}
+
+              {/* EDIT SESSION */}
+
               <Route
                 path="/sessions/:id/edit"
                 element={
@@ -94,15 +135,25 @@ function App() {
                 }
               />
 
-              {/* Home */}
-              <Route path="/" element={
-                <Navigate to={loggedIn ? "/dashbord" : "/LoginComponent"} />
-              } />
+
+              {/* HOME */}
+
+              <Route
+                path="/"
+                element={
+                  <Navigate
+                    to={loggedIn ? "/dashbord" : "/LoginComponent"}
+                  />
+                }
+              />
 
             </Routes>
 
-           </header>
-       </BrowserRouter>
+          </header>
+
+        </UserContext.Provider>
+
+      </BrowserRouter>
     </>
   )
 }

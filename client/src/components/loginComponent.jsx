@@ -1,9 +1,13 @@
 
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { UserContext } from "../UserContext";
 
-export const LoginComponent = ({ onLogin }) => {
+export const LoginComponent = () => {
   const navigate = useNavigate();
+
+  // Get setToken and setUser from Context API
+  const { setToken, setUser } = useContext(UserContext);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,13 +40,13 @@ export const LoginComponent = ({ onLogin }) => {
         throw new Error(data.message || "Login failed");
       }
 
-      localStorage.setItem("token", data.token);
+      // Store token and user in Context API
+      setToken(data.token);
 
       if (data.user) {
-        localStorage.setItem("user", JSON.stringify(data.user));
+        setUser(data.user);
       }
 
-      onLogin();
       navigate("/dashbord");
 
     } catch (error) {
@@ -54,13 +58,21 @@ export const LoginComponent = ({ onLogin }) => {
 
   return (
     <section className="planner-card auth-card">
-      <h2>Welcome Back!</h2>
-      <p className="auth-description">Login to manage your study schedule.</p>
 
-      {message && <p className="planner-message">{message}</p>}
+      <h2>Welcome Back!</h2>
+
+      <p className="auth-description">
+        Login to manage your study schedule.
+      </p>
+
+      {message && (
+        <p className="planner-message">{message}</p>
+      )}
 
       <form onSubmit={handleLogin}>
+
         <label>Email Address</label>
+
         <input
           type="email"
           placeholder="Enter your email"
@@ -70,6 +82,7 @@ export const LoginComponent = ({ onLogin }) => {
         />
 
         <label>Password</label>
+
         <input
           type="password"
           placeholder="Enter your password"
@@ -81,11 +94,14 @@ export const LoginComponent = ({ onLogin }) => {
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
         </button>
+
       </form>
 
       <p className="auth-footer">
-        Don't have an account? <Link to="/register">Register here</Link>
+        Don't have an account?{" "}
+        <Link to="/register">Register here</Link>
       </p>
+
     </section>
   );
 };

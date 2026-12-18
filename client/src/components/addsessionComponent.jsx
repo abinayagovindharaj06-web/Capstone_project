@@ -1,10 +1,13 @@
-
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { UserContext } from "../UserContext";
 
 export const AddSessionComponent = () => {
   const navigate = useNavigate();
   const { id } = useParams();
+
+  // Get token from Context API
+  const { token } = useContext(UserContext);
 
   const [formData, setFormData] = useState({
     subject: "",
@@ -30,7 +33,7 @@ export const AddSessionComponent = () => {
     try {
       const response = await fetch(`${API_URL}/${id}`, {
         headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`
+          Authorization: `Bearer ${token}`
         }
       });
 
@@ -75,7 +78,7 @@ export const AddSessionComponent = () => {
           method: id ? "PUT" : "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("token")}`
+            Authorization: `Bearer ${token}`
           },
           body: JSON.stringify({
             ...formData,
@@ -90,7 +93,11 @@ export const AddSessionComponent = () => {
         throw new Error(data.message || "Unable to save session");
       }
 
-      setMessage(id ? "Session updated successfully!" : "Session added successfully!");
+      setMessage(
+        id
+          ? "Session updated successfully!"
+          : "Session added successfully!"
+      );
 
       if (!id) {
         setFormData({
@@ -113,9 +120,13 @@ export const AddSessionComponent = () => {
 
   return (
     <section className="planner-card">
-      <h2>{id ? "Edit Study Session" : "Add Study Session"}</h2>
+      <h2>
+        {id ? "Edit Study Session" : "Add Study Session"}
+      </h2>
 
-      {message && <p className="planner-message">{message}</p>}
+      {message && (
+        <p className="planner-message">{message}</p>
+      )}
 
       <form onSubmit={handleSubmit}>
         <label>Subject</label>

@@ -59,15 +59,21 @@ export const RegisterComponent = () => {
 
   return (
     <section className="planner-card auth-card">
+
       <h2>Create Your Account</h2>
+
       <p className="auth-description">
         Start planning your study sessions today.
       </p>
 
-      {message && <p className="planner-message">{message}</p>}
+      {message && (
+        <p className="planner-message">{message}</p>
+      )}
 
       <form onSubmit={handleRegister}>
+
         <label>Full Name</label>
+
         <input
           type="text"
           placeholder="Enter your name"
@@ -77,6 +83,7 @@ export const RegisterComponent = () => {
         />
 
         <label>Email Address</label>
+
         <input
           type="email"
           placeholder="Enter your email"
@@ -86,6 +93,7 @@ export const RegisterComponent = () => {
         />
 
         <label>Password</label>
+
         <input
           type="password"
           placeholder="Create a password"
@@ -98,11 +106,14 @@ export const RegisterComponent = () => {
         <button type="submit" disabled={loading}>
           {loading ? "Registering..." : "Register"}
         </button>
+
       </form>
 
       <p className="auth-footer">
-        Already have an account? <Link to="/LoginComponent">Login here</Link>
+        Already have an account?{" "}
+        <Link to="/LoginComponent">Login here</Link>
       </p>
+
     </section>
   );
 };
